@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>loglens - security log analyzer</title>
+<style>
+:root{--bg:#0d1117;--fg:#e6edf3;--mut:#8b949e;--acc:#f778ba;--card:#161b22;--bord:#30363d}
+*{margin:0;box-sizing:border-box}body{background:var(--bg);color:var(--fg);font:16px/1.6 -apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:48px 24px}
+h1{font-size:2.6rem;letter-spacing:-1px}h1 span{color:var(--acc)}
+.tag{color:var(--mut);font-size:1.1rem;margin:8px 0 28px}
+pre{background:var(--card);border:1px solid var(--bord);border-radius:10px;padding:18px;overflow-x:auto;font-size:.9rem;margin:24px 0}
+code{font-family:"SF Mono",Menlo,monospace}.k{color:var(--acc)}.c{color:#ff7b72}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:28px 0}
+.card{background:var(--card);border:1px solid var(--bord);border-radius:10px;padding:20px}
+.card h3{font-size:1rem;margin-bottom:6px}.card p{color:var(--mut);font-size:.9rem}
+.foot{color:var(--mut);font-size:.85rem;margin-top:40px;border-top:1px solid var(--bord);padding-top:20px}
+</style></head><body><div class="wrap">
+<h1>log<span>lens</span></h1>
+<p class="tag">Point it at your access or auth logs. It finds the brute force, the scans, and the injection probes you missed.</p>
+<pre><code><span class="k">$</span> python3 loglens.py /var/log/nginx/access.log
+== Security findings ==
+  [<span class="c">critical</span>] brute_force        192.0.2.55       x5
+  [  medium] sql_injection      198.51.100.23    x1
+
+!! IPs that brute-forced AND later logged in successfully:
+  192.0.2.55 - rotate credentials NOW</code></pre>
+<div class="grid">
+<div class="card"><h3>Attack detection</h3><p>SQLi, XSS, path traversal, command injection, scanner user agents and credential-file probes, matched after URL decoding.</p></div>
+<div class="card"><h3>The finding that matters</h3><p>Correlates SSH brute force with later successful logins and screams when an attacker got in.</p></div>
+<div class="card"><h3>Cron-friendly</h3><p>JSON reports and 0/1/2 exit codes turn it into a nightly tripwire in three lines of crontab.</p></div>
+</div>
+<pre><code><span class="k">$</span> tail -f /var/log/auth.log | python3 loglens.py -</code></pre>
+<p class="foot">Runs fully offline on your own logs. MIT License.</p>
+</div></body></html>
